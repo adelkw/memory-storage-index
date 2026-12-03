@@ -75,7 +75,7 @@ function text(key){return TXT[lang][key]||TXT.en[key]||key;}
 function escapeHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function pick(o,keys){for(var i=0;i<keys.length;i++){var v=o&&o[keys[i]];if(v!==undefined&&v!==null&&v!=='')return v;}return '';}
 function list(c){return data[c]&&Array.isArray(data[c].products)?data[c].products:[];}
-function fmtMoney(v){if(v===null||v===undefined||v===''||!isFinite(Number(v)))return '—';var cur=$('currency').value,rate=rates[cur];if(!rate)return '$'+Number(v).toLocaleString('en-US',{maximumFractionDigits:2})+' <span class="product-sub">USD · '+escapeHtml(text('rate'))+'</span>';var n=Number(v)*rate;var digits=cur==='KWD'?3:cur==='JPY'?0:2;var symbol={USD:'$',KWD:'د.ك ',EUR:'€',GBP:'£',JPY:'¥'}[cur];return escapeHtml(symbol)+n.toLocaleString(lang==='ar'?'ar-KW':'en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});}
+function fmtMoney(v){if(v===null||v===undefined||v===''||!isFinite(Number(v)))return '—';var cur=$('currency').value,rate=rates[cur];if(!rate)return '$'+Number(v).toLocaleString('en-US',{maximumFractionDigits:2})+' <span class="product-sub">USD · '+escapeHtml(text('rate'))+'</span>';var n=Number(v)*rate;var digits=cur==='KWD'?3:cur==='JPY'?0:2;var symbol={USD:'$',KWD:'د.ك ',EUR:'€',GBP:'£',JPY:'¥'}[cur];return escapeHtml(symbol)+n.toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});}
 function median(a){if(!a.length)return 0;a=a.slice().sort(function(x,y){return x-y;});var m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2;}
 function renderOverview(){
  var total=0,latest='—';
@@ -135,7 +135,7 @@ async function json(path){var r=await fetch(path+'?v='+Date.now(),{cache:'no-sto
 async function loadData(){
  $('statusText').textContent=text('checking');var success=0;
  for(var i=0;i<cats.length;i++){var c=cats[i];try{data[c]=await json('data/'+c.toLowerCase()+'.json');if(!Array.isArray(data[c].products))throw new Error('Bad products');success++;}catch(e){data[c]=null;}}
- try{var s=await json('data/status.json');$('checkedAt').textContent=s.checked_at?new Date(s.checked_at).toLocaleString(lang==='ar'?'ar-KW':'en-US'):'—';}catch(e){$('checkedAt').textContent='—';}
+ try{var s=await json('data/status.json');$('checkedAt').textContent=s.checked_at?new Date(s.checked_at).toLocaleString('en-US'):'—';}catch(e){$('checkedAt').textContent='—';}
  $('statusText').textContent=success===3?text('ready'):success?text('partial'):text('error');
  renderOverview();renderTable();
 }
