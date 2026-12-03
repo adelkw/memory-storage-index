@@ -3,149 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Memory & Storage Index — weekly US retail prices for RAM, SSD and HDD.">
+<meta name="theme-color" content="#090f1e">
+<meta name="description" content="Memory & Storage Index — a clear weekly view of US RAM, SSD and HDD retail prices.">
 <title>Memory & Storage Index</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#141c30;--panel2:#18233a;--muted:#9aa8c2;--line:#26334e;--accent:#77a9ff;--good:#78d6a2}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf3ff;font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.wrap{max-width:1250px;margin:auto;padding:28px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-h1{font-size:clamp(25px,4vw,36px);margin:0;letter-spacing:-.5px}.muted,.small{color:var(--muted)}.small{font-size:12px}
-.pill,button,select,input{border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:#1a2740;color:#edf3ff;font:inherit}
-.pill{display:inline-block;border-radius:99px;font-size:12px}.status{display:inline-flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
-button{cursor:pointer}button:hover,select:hover{border-color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin:22px 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.num{font-size:27px;font-weight:750}
-.notice{background:var(--panel2);border:1px solid var(--line);padding:14px;border-radius:12px;margin:15px 0;color:#dce7fa}
-.tabs{display:flex;gap:8px;margin:20px 0 12px;flex-wrap:wrap}.tabs button.active{background:#294b80;border-color:#5b8fe0}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 14px}.controls input{flex:1;min-width:210px}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:850px}
-th,td{text-align:start;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--panel2);color:#b9c9e5;font-size:13px;white-space:nowrap}
-tbody tr:hover{background:#18233a}td.price{font-weight:700;white-space:nowrap}.secondary{display:block;color:var(--muted);font-size:11px;font-weight:400}
-.empty{text-align:center;padding:32px;color:var(--muted)}a{color:#9fc2ff;text-decoration:none}a:hover{text-decoration:underline}
-.footer{margin-top:18px}.error{color:#ffc27a}.ltr-num{direction:ltr;unicode-bidi:embed;display:inline-block}.rtl{direction:rtl;text-align:right}
-.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.history{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin:18px 0 22px}
-.history-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.history h2{font-size:20px;margin:0 0 3px}.history-controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.history-summary{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 4px}.history-summary strong{font-size:20px}
-.chart-wrap{height:280px;position:relative;margin-top:12px}.chart-wrap svg{width:100%;height:100%;overflow:visible}
-.chart-note{margin-top:10px;color:var(--muted);font-size:12px}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
-.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#77a9ff;margin-inline-end:6px}
-@media(max-width:600px){.wrap{padding:20px 12px 35px}.card{padding:14px}.num{font-size:24px}.chart-wrap{height:230px}}
+:root{color-scheme:dark;--bg:#090f1e;--surface:#111b2e;--surface2:#16243b;--surface3:#1b2b45;--line:#293a56;--ink:#f1f5ff;--muted:#93a4bf;--blue:#75aaff;--cyan:#68d5df;--green:#63d6a0;--red:#ff8e8e;--gold:#f1c978;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#18335a 0,transparent 34%),radial-gradient(ellipse at 0% 25%,#14233b 0,transparent 30%),var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}.shell{max-width:1320px;margin:auto;padding:26px 22px 54px}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#86b8ff,#4268aa);display:grid;place-items:center;box-shadow:0 8px 24px #4779c655}.brandmark svg{width:25px;height:25px}.brandname{font-size:15px;font-weight:800;letter-spacing:.2px}.brandtag{font-size:11px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase}.head-actions{display:flex;align-items:center;gap:9px}.head-btn,.currency{border:1px solid var(--line);background:#14223a;border-radius:11px;padding:9px 13px}.head-btn:hover,.currency:hover{border-color:#638dc9}.live{display:flex;align-items:center;gap:8px;color:#b8c9e2;font-size:12px;padding:8px 12px;border:1px solid #315445;background:#10271f;border-radius:99px}.live i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #63d6a0}
+.hero{position:relative;overflow:hidden;border:1px solid #314768;border-radius:24px;padding:34px 36px;background:linear-gradient(112deg,#172b49 0%,#14233b 50%,#182b49 100%);box-shadow:var(--shadow);display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:center}.hero:after{content:"";position:absolute;width:390px;height:390px;border-radius:50%;right:-110px;top:-220px;border:1px solid #6e9cdb33;box-shadow:0 0 0 35px #6e9cdb0a,0 0 0 75px #6e9cdb08}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9ec5ff;font-weight:750}.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-1.5px;margin:12px 0 12px;max-width:720px}.hero p{color:#b7c7de;max-width:640px;margin:0;font-size:15px}.hero-side{position:relative;z-index:1;justify-self:end;min-width:220px;padding:19px 22px;border:1px solid #ffffff1c;border-radius:18px;background:#09152655;backdrop-filter:blur(10px)}.hero-side small{display:block;color:#a9bad2}.hero-side strong{font-size:28px;display:block;margin:4px 0}.hero-side span{font-size:12px;color:#a9bad2}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:29px 2px 13px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.3px}.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.overview{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.metric{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,#15233a,#101a2c);border-radius:18px;padding:18px 19px;min-height:144px}.metric:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-45px;bottom:-56px;background:#6b9fe51b}.metric-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.metric-label{font-size:13px;color:#b7c7df;font-weight:700}.metric-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#243c5c;color:#a8cbff;font-weight:800}.metric-value{font-size:29px;font-weight:800;letter-spacing:-.8px;margin:11px 0 1px}.metric-foot{font-size:12px;color:var(--muted)}.delta{font-size:12px;font-weight:750;border-radius:8px;padding:4px 7px;background:#1c342e;color:var(--green)}.delta.down{background:#3a242b;color:var(--red)}.delta.flat{background:#29354a;color:#b8c7dc}
+.panel{background:linear-gradient(145deg,#121e32,#101a2b);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 12px 34px #0002}.chart-panel{margin-top:18px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.panel-head h2{margin:0;font-size:19px}.panel-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.chart-controls{display:flex;gap:8px;flex-wrap:wrap}.select{background:#192942;border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-width:125px}.range{display:flex;background:#0c1728;border:1px solid var(--line);padding:3px;border-radius:11px;gap:2px}.range button{border:0;background:transparent;border-radius:8px;padding:6px 10px;font-size:12px;color:var(--muted)}.range button.active{background:#29466d;color:#eaf3ff}.chart-summary{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0 2px}.chart-summary small{display:block;color:var(--muted);font-size:11px}.chart-summary strong{font-size:18px}.chartbox{height:260px;margin-top:8px;position:relative}.chartbox svg{width:100%;height:100%;overflow:visible}.chart-foot{font-size:11px;color:var(--muted);margin-top:8px}.legend{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}.legend i{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 13px}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab{border:1px solid var(--line);border-radius:10px;background:#121e31;padding:9px 15px;color:#aebed4;font-size:13px;font-weight:700}.tab.active{background:#27466f;border-color:#5e8bc7;color:white;box-shadow:inset 0 0 0 1px #8bb9f033}.filters{display:flex;gap:8px;flex-wrap:wrap}.search{min-width:240px;border:1px solid var(--line);background:#111d30;border-radius:10px;padding:9px 13px;outline:none}.search:focus,.select:focus{border-color:var(--blue)}.tablebox{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#101a2b}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:start;padding:13px 15px;border-bottom:1px solid #26354d}th{background:#17253b;color:#9fb2ce;font-size:11px;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}td{font-size:13px;color:#dce6f5}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#17263b}.product-name{font-weight:750;color:#eff5ff}.product-sub{display:block;font-size:11px;color:var(--muted);margin-top:2px}.price{font-weight:800;white-space:nowrap}.change{font-weight:750;white-space:nowrap}.up{color:var(--red)}.down{color:var(--green)}.neutral{color:#aebed4}.availability{color:#b8c9df}.store{display:block;font-size:11px;color:var(--muted);margin-top:2px}.empty{padding:35px!important;text-align:center!important;color:var(--muted)!important}
+.disclaimer{display:flex;gap:12px;align-items:flex-start;border:1px solid #34435a;background:#111d30;border-radius:14px;padding:14px 16px;margin-top:18px;color:#aabbd3;font-size:12px}.disclaimer b{color:#e3edf9}.disclaimer-mark{color:var(--gold);font-size:18px;line-height:1.2}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:17px 2px 0;color:#7789a4;font-size:11px}.foot a{color:#a5c7fa;text-decoration:none}.foot a:hover{text-decoration:underline}
+html[dir=rtl] body{font-family:Tahoma,Arial,sans-serif}html[dir=rtl] .hero:after{right:auto;left:-110px}html[dir=rtl] .hero-side{justify-self:start}html[dir=rtl] .metric:after{right:auto;left:-45px}html[dir=rtl] th,html[dir=rtl] td{text-align:right}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-side{justify-self:start}.overview{grid-template-columns:1fr 1fr}}
+@media(max-width:570px){.shell{padding:17px 12px 36px}header{align-items:flex-start}.brandtag{letter-spacing:.7px}.live{display:none}.hero{padding:25px 20px;border-radius:19px}.hero h1{font-size:31px}.overview{grid-template-columns:1fr}.metric{min-height:120px}.section-head{margin-top:24px}.panel{padding:15px}.chartbox{height:220px}.search{min-width:100%;width:100%}.filters{width:100%}.select{flex:1}.toolbar{align-items:stretch}.tabs{width:100%}.tab{flex:1;padding:8px 10px}}
 </style>
 </head>
 <body>
-<main class="wrap" id="app">
- <header class="top">
-  <div><h1>Memory &amp; Storage Index</h1><div class="muted" id="subtitle">RAM · SSD · HDD | Weekly US retail price monitor</div></div>
-  <div class="top-actions"><button id="lang" type="button">العربية</button><span class="pill status" id="state"><span class="dot"></span><span id="stateText">Loading data…</span></span></div>
- </header>
- <div class="notice" id="notice">This dashboard uses Pricify's public US retail dataset. Releases are weekly; this site checks for new data daily. Prices are in USD, do not represent Kuwait retail prices, and do not guarantee current stock.</div>
+<div class="shell">
+<header>
+ <div class="brand">
+  <div class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h10M7 12h3m4 0h3M7 16h10M8 2v2m8-2v2M8 20v2m8-2v2"/></svg></div>
+  <div><div class="brandname">MEMORY &amp; STORAGE INDEX</div><div class="brandtag">The market at a glance</div></div>
+ </div>
+ <div class="head-actions"><span class="live"><i></i><span id="liveText">Live data status</span></span><select class="currency" id="currency" aria-label="Currency"><option value="USD">USD $</option><option value="KWD">KWD د.ك</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="JPY">JPY ¥</option></select><button class="head-btn" id="language">العربية</button></div>
+</header>
 
- <section class="history" aria-labelledby="historyTitle">
-  <div class="history-head"><div><h2 id="historyTitle">Historical price trend</h2><div class="small" id="historyIntro">Daily US retail price index · actual source data only</div></div><span class="pill" id="historySourceState">Loading history…</span></div>
-  <div class="history-controls">
-   <select id="historyMetric" aria-label="Historical category">
-    <option value="ddr5">RAM · DDR5 ($/GB)</option><option value="ddr4">RAM · DDR4 ($/GB)</option><option value="nvme">SSD · NVMe ($/TB)</option><option value="hdd">HDD · Desktop & NAS ($/TB)</option>
-   </select>
-   <select id="historyRange" aria-label="Historical period"><option value="1">1 year</option><option value="2">2 years</option></select>
-  </div>
-  <div class="history-summary">
-   <div><div class="small" id="latestLabel">Latest recorded level</div><strong id="historyLatest">—</strong></div>
-   <div><div class="small" id="changeLabel">Change over displayed period</div><strong id="historyChange">—</strong></div>
-   <div><div class="small" id="dateLabel">Data through</div><strong id="historyDate">—</strong></div>
-  </div>
-  <div class="chart-wrap" id="historyChart"><div class="empty">Loading historical prices…</div></div>
-  <div class="legend"><span id="legendLabel">Price level</span></div>
-  <div class="chart-note" id="historyNote">The available public history currently starts on 1 October 2026. The 1-year and 2-year selectors show only dates actually published; no missing history is invented. Source: Pricify price indices, CC BY 4.0.</div>
- </section>
+<section class="hero">
+ <div><div class="eyebrow" id="eyebrow">WEEKLY HARDWARE PRICE TRACKER</div><h1 id="heroTitle">Know the market.<br>Buy at the right time.</h1><p id="heroText">A simple, clear view of RAM, SSD and hard drive prices — with weekly changes, real product listings and historical trends.</p></div>
+ <div class="hero-side"><small id="weekLabel">LATEST DATA WEEK</small><strong id="latestWeek">—</strong><span id="heroCount">300 products tracked across 3 categories</span></div>
+</section>
 
- <section class="grid">
-  <div class="card"><div class="muted" id="ramLabel">RAM products</div><div class="num" id="ramCount">—</div><div class="small" id="ramWeek">Waiting for data</div></div>
-  <div class="card"><div class="muted" id="ssdLabel">SSD products</div><div class="num" id="ssdCount">—</div><div class="small" id="ssdWeek">Waiting for data</div></div>
-  <div class="card"><div class="muted" id="hddLabel">HDD products</div><div class="num" id="hddCount">—</div><div class="small" id="hddWeek">Waiting for data</div></div>
-  <div class="card"><div class="muted" id="checkedLabel">Last data check</div><div class="num" style="font-size:16px" id="checkedAt">—</div><div class="small" id="checkNote">—</div></div>
- </section>
- <div class="tabs"><button class="active" data-cat="RAM">RAM</button><button data-cat="SSD">SSD</button><button data-cat="HDD">HDD</button></div>
- <div class="controls"><input id="search" type="search" placeholder="Search product, brand or model"><select id="currency" aria-label="Currency"><option value="USD">USD</option><option value="KWD">KWD (approx.)</option></select></div>
- <div class="tablewrap"><table><thead><tr><th id="productHead">Product</th><th id="makerHead">Manufacturer</th><th id="modelHead">Model / part number</th><th id="priceHead">Typical price</th><th id="lowHead">Weekly low</th><th id="stockHead">Stock at week end</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">Loading published data…</td></tr></tbody></table></div>
- <p class="small footer" id="sourceLine">Source: <a href="https://github.com/pricify-ai/pc-hardware-prices" target="_blank" rel="noopener">Pricify open dataset</a> · License: CC BY 4.0 · Attribution: Pricify (pricify.ai). Currency conversion is indicative, not a live exchange-rate quote.</p>
-</main>
+<div class="section-head"><div><h2 id="overviewTitle">Market snapshot</h2><p id="overviewSub">A quick read of this week's published product data</p></div></div>
+<section class="overview" id="overview">
+ <article class="metric"><div class="metric-top"><span class="metric-label">RAM</span><span class="metric-icon">R</span></div><div class="metric-value" id="ramValue">—</div><div class="metric-foot" id="ramFoot">Loading weekly movement…</div></article>
+ <article class="metric"><div class="metric-top"><span class="metric-label">SSD</span><span class="metric-icon">S</span></div><div class="metric-value" id="ssdValue">—</div><div class="metric-foot" id="ssdFoot">Loading weekly movement…</div></article>
+ <article class="metric"><div class="metric-top"><span class="metric-label">HDD</span><span class="metric-icon">H</span></div><div class="metric-value" id="hddValue">—</div><div class="metric-foot" id="hddFoot">Loading weekly movement…</div></article>
+</section>
+
+<section class="panel chart-panel">
+ <div class="panel-head"><div><h2 id="chartTitle">Price history</h2><p id="chartSub">Daily market index · from 1 October 2026</p></div>
+  <div class="chart-controls"><select class="select" id="historyMetric"><option value="ddr5">DDR5 memory · $/GB</option><option value="ddr4">DDR4 memory · $/GB</option><option value="nvme">NVMe SSD · $/TB</option><option value="hdd">Hard drives · $/TB</option></select><div class="range" id="range"><button data-days="30" class="active">30D</button><button data-days="90">90D</button><button data-days="365">1Y</button></div></div>
+ </div>
+ <div class="chart-summary"><div><small id="levelLabel">Latest level</small><strong id="historyLatest">—</strong></div><div><small id="movementLabel">Change in selected period</small><strong id="historyChange">—</strong></div><div><small id="throughLabel">Updated through</small><strong id="historyDate">—</strong></div></div>
+ <div class="chartbox" id="historyChart"><div class="empty">Loading published index…</div></div>
+ <div class="chart-foot"><span class="legend"><i></i><span id="legendText">Published daily index level</span></span><span id="historyFoot">Only dates published by the source are shown; no missing values are estimated.</span></div>
+</section>
+
+<div class="section-head"><div><h2 id="productsTitle">Product price explorer</h2><p id="productsSub">Browse real products, weekly prices and availability in the US market</p></div></div>
+<div class="toolbar">
+ <div class="tabs"><button class="tab active" data-cat="RAM">RAM</button><button class="tab" data-cat="SSD">SSD</button><button class="tab" data-cat="HDD">HDD</button></div>
+ <div class="filters"><input class="search" id="search" type="search" placeholder="Search product, brand or model"><select class="select" id="sort"><option value="rank">Source ranking</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="change">Largest weekly move</option></select></div>
+</div>
+<div class="tablebox"><div class="table-scroll"><table><thead><tr><th id="productHead">PRODUCT</th><th id="specHead">MODEL / PART NUMBER</th><th id="priceHead">TYPICAL PRICE</th><th id="changeHead">WEEKLY CHANGE</th><th id="availabilityHead">AVAILABILITY</th><th id="storeHead">LOWEST-PRICE STORE</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">Loading weekly product data…</td></tr></tbody></table></div></div>
+
+<div class="disclaimer"><span class="disclaimer-mark">ⓘ</span><div><b id="disclaimerTitle">A note about these prices</b><div id="disclaimerText">Prices come from US retail listings and are not Kuwait shop prices. Currency conversion is indicative only. Stock and prices can change between weekly updates; check the retailer before buying.</div></div></div>
+<footer class="foot"><span id="sourceLine">Source: Pricify public dataset · CC BY 4.0</span><span><span id="checkedLabel">Last data check:</span> <b id="checkedAt">—</b> · <span id="statusText">Checking…</span></span></footer>
+</div>
 <script>
-const I18N={
- en:{subtitle:'RAM · SSD · HDD | Weekly US retail price monitor',notice:"This dashboard uses Pricify's public US retail dataset. Releases are weekly; this site checks for new data daily. Prices are in USD, do not represent Kuwait retail prices, and do not guarantee current stock.",ram:'RAM products',ssd:'SSD products',hdd:'HDD products',checked:'Last data check',product:'Product',maker:'Manufacturer',model:'Model / part number',price:'Typical price',low:'Weekly low',stock:'Stock at week end',search:'Search product, brand or model',loading:'Loading data…',ready:'Data available',waiting:'Awaiting data',noData:'No published data for this category yet.',noMatch:'No matching products.',notListed:'Not specified',retailers:'retailers',shops:'shops',lowest:'Lowest price store',week:'Week',checkOk:'of 3 categories updated',checkFail:'No successful category update',source:'Source: <a href="https://github.com/pricify-ai/pc-hardware-prices" target="_blank" rel="noopener">Pricify open dataset</a> · License: CC BY 4.0 · Attribution: Pricify (pricify.ai). Currency conversion is indicative, not a live exchange-rate quote.',historyTitle:'Historical price trend',historyIntro:'Daily US retail price index · actual source data only',latest:'Latest recorded level',change:'Change over displayed period',through:'Data through',historyLoading:'Loading history…',historyReady:'Historical data available',historyFail:'History unavailable',historyEmpty:'No historical observations for this selection.',historyNote:'The available public history currently starts on 1 October 2026. The 1-year and 2-year selectors show only dates actually published; no missing history is invented. Source: Pricify price indices, CC BY 4.0.',period1:'1 year',period2:'2 years',priceLevel:'Price level'},
- ar:{subtitle:'RAM · SSD · HDD | مؤشر أسعار التجزئة الأسبوعي الأمريكي',notice:'تعتمد اللوحة على بيانات Pricify العامة لأسعار التجزئة في الولايات المتحدة. تصدر البيانات أسبوعياً، ويتحقق الموقع يومياً من وجود تحديث جديد. الأسعار بالدولار ولا تمثل أسعار الكويت، ولا تضمن توافر المنتج حالياً.',ram:'منتجات RAM',ssd:'منتجات SSD',hdd:'منتجات HDD',checked:'آخر فحص للبيانات',product:'المنتج',maker:'الشركة المصنعة',model:'الموديل / رقم القطعة',price:'السعر المعتاد',low:'أقل سعر أسبوعي',stock:'التوفر بنهاية الأسبوع',search:'ابحث عن المنتج أو الشركة أو الموديل',loading:'جارٍ تحميل البيانات…',ready:'البيانات متوفرة',waiting:'بانتظار البيانات',noData:'لا توجد بيانات منشورة لهذا القسم حالياً.',noMatch:'لا توجد نتائج مطابقة.',notListed:'غير محدد',retailers:'متاجر',shops:'فروع',lowest:'أقل سعر لدى',week:'الأسبوع',checkOk:'من 3 أقسام تم تحديثها',checkFail:'لم ينجح تحديث أي قسم',source:'المصدر: <a href="https://github.com/pricify-ai/pc-hardware-prices" target="_blank" rel="noopener">بيانات Pricify المفتوحة</a> · الترخيص: CC BY 4.0 · الإسناد: Pricify (pricify.ai). تحويل العملة تقريبي وليس سعر صرف مباشراً.',historyTitle:'الرسم البياني التاريخي للأسعار',historyIntro:'مؤشر أسعار التجزئة اليومي في أمريكا · بيانات فعلية من المصدر',latest:'آخر مستوى مسجل',change:'التغير خلال الفترة المعروضة',through:'البيانات حتى',historyLoading:'جارٍ تحميل السجل التاريخي…',historyReady:'البيانات التاريخية متوفرة',historyFail:'تعذر تحميل السجل التاريخي',historyEmpty:'لا توجد مشاهدات تاريخية لهذا الاختيار.',historyNote:'يبدأ السجل العام المتاح حالياً من 1 أكتوبر 2026. يعرض اختيار السنة والسنتين التواريخ المنشورة فعلياً فقط، ولا يتم اختلاق بيانات مفقودة. المصدر: مؤشرات Pricify، ترخيص CC BY 4.0.',period1:'سنة واحدة',period2:'سنتان',priceLevel:'مستوى السعر'}
+var TXT={
+ en:{eyebrow:'WEEKLY HARDWARE PRICE TRACKER',heroTitle:'Know the market.<br>Buy at the right time.',heroText:'A simple, clear view of RAM, SSD and hard drive prices — with weekly changes, real product listings and historical trends.',week:'LATEST DATA WEEK',tracked:'products tracked across 3 categories',overview:'Market snapshot',overviewSub:"A quick read of this week's published product data",loading:'Loading weekly movement…',products:'products tracked',up:'products rose',down:'fell',flat:'unchanged',chart:'Price history',chartSub:'Daily market index · from 1 October 2026',latest:'Latest level',movement:'Change in selected period',through:'Updated through',legend:'Published daily index level',historyFoot:'Only dates published by the source are shown; no missing values are estimated.',productsTitle:'Product price explorer',productsSub:'Browse real products, weekly prices and availability in the US market',search:'Search product, brand or model',sortRank:'Source ranking',sortLow:'Price: low to high',sortHigh:'Price: high to low',sortChange:'Largest weekly move',product:'PRODUCT',spec:'MODEL / PART NUMBER',price:'TYPICAL PRICE',change:'WEEKLY CHANGE',availability:'AVAILABILITY',store:'LOWEST-PRICE STORE',notAvailable:'Not reported',retailers:'retailers',shops:'store locations',source:'Source: <a href="https://github.com/pricify-ai/pc-hardware-prices" target="_blank" rel="noopener">Pricify public dataset</a> · CC BY 4.0 · Attribution: Pricify (pricify.ai)',checked:'Last data check:',checking:'Checking data…',ready:'Data ready',partial:'Partial data',error:'Data unavailable',noProducts:'No products published in this category.',noMatch:'No matching products.',noHistory:'No published history for this selection.',loadingHistory:'Loading published index…',historyError:'Could not load historical data.',noteTitle:'A note about these prices',noteText:'Prices come from US retail listings and are not Kuwait shop prices. Currency conversion is indicative only. Stock and prices can change between weekly updates; check the retailer before buying.',rate:'Approximate currency conversion · live rates unavailable',week:'Week',dataDate:'Data through',upShort:'up',downShort:'down',neutralShort:'flat'},
+ ar:{eyebrow:'مؤشر أسعار قطع الكمبيوتر الأسبوعي',heroTitle:'راقب السوق.<br>واختر وقت الشراء المناسب.',heroText:'نظرة واضحة وسهلة على أسعار الرام وSSD والهاردات، مع تغيرات أسبوعية ومنتجات فعلية وسجل تاريخي.',week:'أحدث أسبوع للبيانات',tracked:'منتج تتم متابعته ضمن 3 فئات',overview:'ملخص السوق',overviewSub:'قراءة سريعة لبيانات المنتجات المنشورة هذا الأسبوع',loading:'جارٍ حساب التغير الأسبوعي…',products:'منتج تتم متابعته',up:'منتج ارتفع سعره',down:'انخفض سعره',flat:'دون تغيير',chart:'تاريخ الأسعار',chartSub:'مؤشر يومي للسوق · من 1 أكتوبر 2026',latest:'آخر مستوى مسجل',movement:'التغير خلال الفترة المختارة',through:'البيانات حتى',legend:'مستوى المؤشر اليومي المنشور',historyFoot:'نعرض الأيام المنشورة من المصدر فقط، ولا نقدّر أو نختلق القيم المفقودة.',productsTitle:'استكشف أسعار المنتجات',productsSub:'تصفح منتجات فعلية وأسعارها الأسبوعية ومدى توفرها في السوق الأمريكي',search:'ابحث عن منتج أو شركة أو موديل',sortRank:'ترتيب المصدر',sortLow:'السعر: من الأقل للأعلى',sortHigh:'السعر: من الأعلى للأقل',sortChange:'أكبر تغير أسبوعي',product:'المنتج',spec:'الموديل / رقم القطعة',price:'السعر المعتاد',change:'التغير الأسبوعي',availability:'التوفر',store:'المتجر الأقل سعراً',notAvailable:'غير متوفر في البيانات',retailers:'متجر تجزئة',shops:'فرع بيع',source:'المصدر: <a href="https://github.com/pricify-ai/pc-hardware-prices" target="_blank" rel="noopener">بيانات Pricify العامة</a> · ترخيص CC BY 4.0 · الإسناد: Pricify (pricify.ai)',checked:'آخر فحص للبيانات:',checking:'جارٍ فحص البيانات…',ready:'البيانات جاهزة',partial:'بيانات جزئية',error:'البيانات غير متاحة',noProducts:'لا توجد منتجات منشورة في هذا القسم.',noMatch:'لا توجد منتجات مطابقة.',noHistory:'لا يوجد سجل منشور لهذا الاختيار.',loadingHistory:'جارٍ تحميل المؤشر المنشور…',historyError:'تعذر تحميل البيانات التاريخية.',noteTitle:'ملاحظة مهمة حول الأسعار',noteText:'الأسعار مأخوذة من متاجر التجزئة الأمريكية وليست أسعار المحلات في الكويت. تحويل العملات تقريبي فقط. قد تتغير الأسعار والتوافر بين التحديثات الأسبوعية؛ تحقق من المتجر قبل الشراء.',rate:'تحويل تقريبي للعملة · تعذر جلب أسعار الصرف المباشرة',week:'الأسبوع',dataDate:'البيانات حتى',upShort:'ارتفاع',downShort:'انخفاض',neutralShort:'مستقر'}
 };
-let lang='en',active='RAM',data={},historyRows=[];
-const $=id=>document.getElementById(id),cats=['RAM','SSD','HDD'];
-const HISTORY_URL='https://raw.githubusercontent.com/pricify-ai/pc-hardware-prices/main/indices/pricify-indices.csv';
-function pick(o,keys){for(const k of keys){const v=o?.[k];if(v!==undefined&&v!==null&&v!=='')return v;}return '';}
-function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function products(c){return Array.isArray(data[c]?.products)?data[c].products:[];}
-function money(v){if(v===''||v===null||v===undefined)return '—';const n=Number(v);if(!Number.isFinite(n))return esc(v);if($('currency').value==='KWD')return (n*0.307).toFixed(3)+' KWD*';return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function render(){
- const t=I18N[lang],list=products(active),q=$('search').value.trim().toLowerCase();
- const filtered=list.filter(p=>JSON.stringify(p).toLowerCase().includes(q));
- $('rows').innerHTML=filtered.map(p=>{
-  const name=pick(p,['name','product','title']),maker=pick(p,['maker','manufacturer','brand']),model=pick(p,['model','part_number','type','capacity']);
-  const typical=pick(p,['typical_price_end','week_close','week_low']),low=pick(p,['week_low','week_close','typical_price_end']);
-  const retailers=pick(p,['retailers_in_stock_end']),shops=pick(p,['shops_in_stock_end']),store=pick(p,['lowest_store_end']);
-  let stock=[];if(retailers!=='')stock.push(`${esc(retailers)} ${t.retailers}`);if(shops!=='')stock.push(`${esc(shops)} ${t.shops}`);if(!stock.length)stock.push(t.notListed);
-  const productLink=pick(p,['url']),productName=productLink?`<a href="${esc(productLink)}" target="_blank" rel="noopener">${esc(name||'—')}</a>`:esc(name||'—');
-  return `<tr><td>${productName}</td><td>${esc(maker||'—')}</td><td>${esc(model||'—')}<span class="secondary">${esc(pick(p,['part_number'])||'')}</span></td><td class="price">${money(typical)}<span class="secondary">${t.price}</span></td><td>${money(low)}</td><td>${stock.join(' · ')}${store?`<span class="secondary">${t.lowest}: ${esc(store)}</span>`:''}</td></tr>`;
- }).join('')||`<tr><td colspan="6" class="empty">${list.length?t.noMatch:t.noData}</td></tr>`;
+var lang='en',active='RAM',days=30,data={},historyRows=[],rates={USD:1},rateLive=false;
+var $=function(id){return document.getElementById(id);};
+var cats=['RAM','SSD','HDD'];
+function text(key){return TXT[lang][key]||TXT.en[key]||key;}
+function escapeHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pick(o,keys){for(var i=0;i<keys.length;i++){var v=o&&o[keys[i]];if(v!==undefined&&v!==null&&v!=='')return v;}return '';}
+function list(c){return data[c]&&Array.isArray(data[c].products)?data[c].products:[];}
+function fmtMoney(v){if(v===null||v===undefined||v===''||!isFinite(Number(v)))return '—';var cur=$('currency').value,rate=rates[cur];if(!rate)return '$'+Number(v).toLocaleString('en-US',{maximumFractionDigits:2})+' <span class="product-sub">USD · '+escapeHtml(text('rate'))+'</span>';var n=Number(v)*rate;var digits=cur==='KWD'?3:cur==='JPY'?0:2;var symbol={USD:'$',KWD:'د.ك ',EUR:'€',GBP:'£',JPY:'¥'}[cur];return escapeHtml(symbol)+n.toLocaleString(lang==='ar'?'ar-KW':'en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});}
+function median(a){if(!a.length)return 0;a=a.slice().sort(function(x,y){return x-y;});var m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2;}
+function renderOverview(){
+ var total=0,latest='—';
+ cats.forEach(function(c){var arr=list(c),changes=arr.map(function(p){return Number(p.change_vs_prev_week_pct);}).filter(function(n){return isFinite(n);}),up=changes.filter(function(n){return n>0).length,down=changes.filter(function(n){return n<0).length,flat=changes.length-up-down,med=median(changes);total+=arr.length;var id=c.toLowerCase();$(id+'Value').textContent=(med>0?'+':'')+med.toFixed(1)+'%';$(id+'Value').style.color=med>0?'var(--red)':med<0?'var(--green)':'var(--ink)';$(id+'Foot').textContent=arr.length+' '+text('products')+' · '+up+' '+text('up')+' · '+down+' '+text('down');});
+ var weeks=cats.map(function(c){return data[c]&&data[c].week;}).filter(Boolean).sort();if(weeks.length)latest=weeks[weeks.length-1];
+ $('latestWeek').textContent=latest;$('heroCount').textContent=total+' '+text('tracked');
 }
-function language(){
- const t=I18N[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
- $('subtitle').textContent=t.subtitle;$('notice').textContent=t.notice;$('ramLabel').textContent=t.ram;$('ssdLabel').textContent=t.ssd;$('hddLabel').textContent=t.hdd;$('checkedLabel').textContent=t.checked;
- $('productHead').textContent=t.product;$('makerHead').textContent=t.maker;$('modelHead').textContent=t.model;$('priceHead').textContent=t.price;$('lowHead').textContent=t.low;$('stockHead').textContent=t.stock;$('search').placeholder=t.search;
- $('lang').textContent=lang==='en'?'العربية':'English';$('sourceLine').innerHTML=t.source;
- $('historyTitle').textContent=t.historyTitle;$('historyIntro').textContent=t.historyIntro;$('latestLabel').textContent=t.latest;$('changeLabel').textContent=t.change;$('dateLabel').textContent=t.through;$('legendLabel').textContent=t.priceLevel;
- $('historyNote').textContent=t.historyNote;$('historyRange').options[0].text=t.period1;$('historyRange').options[1].text=t.period2;
- render();drawHistory();
+function renderTable(){
+ var arr=list(active).slice(),q=$('search').value.trim().toLowerCase(),sort=$('sort').value;
+ arr=arr.filter(function(p){return [p.name,p.maker,p.model,p.part_number,p.category].join(' ').toLowerCase().indexOf(q)>=0;});
+ if(sort==='price-low')arr.sort(function(a,b){return Number(a.typical_price_end)-Number(b.typical_price_end);});
+ if(sort==='price-high')arr.sort(function(a,b){return Number(b.typical_price_end)-Number(a.typical_price_end);});
+ if(sort==='change')arr.sort(function(a,b){return Math.abs(Number(b.change_vs_prev_week_pct))-Math.abs(Number(a.change_vs_prev_week_pct));});
+ if(sort==='rank')arr.sort(function(a,b){return Number(a.rank)-Number(b.rank);});
+ $('rows').innerHTML=arr.map(function(p){
+  var ch=Number(p.change_vs_prev_week_pct),cls=ch>0?'up':ch<0?'down':'neutral',sign=ch>0?'+':'';
+  var retailers=pick(p,['retailers_in_stock_end']),shops=pick(p,['shops_in_stock_end']),stock=[];
+  if(retailers!=='')stock.push(escapeHtml(retailers)+' '+text('retailers'));if(shops!=='')stock.push(escapeHtml(shops)+' '+text('shops'));
+  var name=escapeHtml(p.name||'—'),url=pick(p,['url']);
+  if(url)name='<a class="product-name" href="'+escapeHtml(url)+'" target="_blank" rel="noopener">'+name+'</a>';
+  else name='<span class="product-name">'+name+'</span>';
+  return '<tr><td>'+name+'<span class="product-sub">'+escapeHtml(p.maker||'')+'</span></td><td>'+escapeHtml(p.model||'—')+'<span class="product-sub">'+escapeHtml(p.part_number||'')+'</span></td><td class="price">'+fmtMoney(p.typical_price_end)+'<span class="product-sub">USD '+Number(p.typical_price_end||0).toFixed(2)+' · weekly typical</span></td><td class="change '+cls+'">'+(isFinite(ch)?sign+ch.toFixed(1)+'%':'—')+'</td><td class="availability">'+(stock.length?stock.join('<br>'):'—')+'</td><td>'+escapeHtml(pick(p,['lowest_store_end'])||'—')+'</td></tr>';
+ }).join('')||'<tr><td colspan="6" class="empty">'+text(arr.length?'noMatch':'noProducts')+'</td></tr>';
 }
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');active=b.dataset.cat;render();}));
-$('search').addEventListener('input',render);$('currency').addEventListener('change',render);$('lang').addEventListener('click',()=>{lang=lang==='en'?'ar':'en';language();});
-$('historyMetric').addEventListener('change',drawHistory);$('historyRange').addEventListener('change',drawHistory);
-async function getJson(path){const r=await fetch(path+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status+' for '+path);return r.json();}
-async function load(){
- const t=I18N[lang];$('stateText').textContent=t.loading;let good=0;
- for(const c of cats){try{data[c]=await getJson(`data/${c.toLowerCase()}.json`);if(!Array.isArray(data[c]?.products))throw new Error('Invalid products list');good++;$(`${c.toLowerCase()}Count`).textContent=data[c].products.length;$(`${c.toLowerCase()}Week`).textContent=`${t.week}: ${data[c].week||'—'}`;}catch(e){data[c]=null;$(`${c.toLowerCase()}Count`).textContent='—';$(`${c.toLowerCase()}Week`).textContent='Data file unavailable';}}
- try{const s=await getJson('data/status.json');$('checkedAt').textContent=s.checked_at?new Date(s.checked_at).toLocaleString(lang==='ar'?'ar-KW':'en-US'):'—';$('checkNote').textContent=good?`${good}/3 ${t.checkOk}`:t.checkFail;}catch{$('checkedAt').textContent='—';$('checkNote').textContent='Status file unavailable';}
- $('stateText').textContent=good?t.ready:t.waiting;render();
+function renderHistory(){
+ if(!historyRows.length)return;
+ var metric=$('historyMetric').value,rows=historyRows.filter(function(x){return x.index===metric&&x.level!==null;}).sort(function(a,b){return a.day.localeCompare(b.day);});
+ if(!rows.length){$('historyChart').innerHTML='<div class="empty">'+text('noHistory')+'</div>';return;}
+ var lastDate=new Date(rows[rows.length-1].day+'T00:00:00Z'),cutoff=new Date(lastDate);cutoff.setUTCDate(cutoff.getUTCDate()-days);
+ var shown=rows.filter(function(x){return new Date(x.day+'T00:00:00Z')>=cutoff;});
+ if(!shown.length){$('historyChart').innerHTML='<div class="empty">'+text('noHistory')+'</div>';return;}
+ var first=shown[0],last=shown[shown.length-1],delta=(last.level/first.level-1)*100;
+ var unit=(metric==='ddr4'||metric==='ddr5')?' / GB':' / TB';
+ var format=function(n){return '$'+Number(n).toFixed(2)+unit;};
+ $('historyLatest').textContent=format(last.level);$('historyChange').textContent=(delta>0?'+':'')+delta.toFixed(2)+'%';$('historyChange').style.color=delta>0?'var(--red)':delta<0?'var(--green)':'var(--ink)';$('historyDate').textContent=last.day;
+ var W=940,H=270,L=68,R=18,T=17,B=39,vals=shown.map(function(x){return x.level;}),min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),pad=(max-min)*.16||Math.max(max*.025,.01),lo=min-pad,hi=max+pad;
+ var X=function(i){return L+(shown.length===1?0:i/(shown.length-1))*(W-L-R);},Y=function(v){return T+(hi-v)/(hi-lo)*(H-T-B);};
+ var pts=shown.map(function(d,i){return X(i).toFixed(1)+','+Y(d.level).toFixed(1);}).join(' ');
+ var grid=[0,.25,.5,.75,1].map(function(k){var v=lo+(hi-lo)*k,yy=Y(v);return '<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="#293a56"/><text x="'+(L-10)+'" y="'+(yy+4)+'" text-anchor="end" fill="#93a4bf" font-size="11">'+v.toFixed(2)+'</text>';}).join('');
+ var label=[shown[0].day,shown[Math.floor(shown.length/2)].day,last.day],pos=[L,(L+W-R)/2,W-R],anchor=['start','middle','end'];
+ var labels=label.map(function(d,i){return '<text x="'+pos[i]+'" y="'+(H-9)+'" text-anchor="'+anchor[i]+'" fill="#93a4bf" font-size="11">'+d+'</text>';}).join('');
+ var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Historical price trend">'+grid+'<polyline points="'+pts+'" fill="none" stroke="#75aaff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'+shown.map(function(d,i){return '<circle cx="'+X(i)+'" cy="'+Y(d.level)+'" r="2.1" fill="#c3dcff"><title>'+d.day+': '+format(d.level)+'</title></circle>';}).join('')+labels+'</svg>';
+ $('historyChart').innerHTML=svg;
+}
+function applyLanguage(){
+ var ar=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=ar?'rtl':'ltr';
+ $('eyebrow').textContent=text('eyebrow');$('heroTitle').innerHTML=text('heroTitle');$('heroText').textContent=text('heroText');$('weekLabel').textContent=text('week');$('heroCount').textContent=$('heroCount').textContent.replace(/products tracked across 3 categories|منتج تتم متابعته ضمن 3 فئات/,text('tracked'));
+ $('overviewTitle').textContent=text('overview');$('overviewSub').textContent=text('overviewSub');$('chartTitle').textContent=text('chart');$('chartSub').textContent=text('chartSub');$('levelLabel').textContent=text('latest');$('movementLabel').textContent=text('movement');$('throughLabel').textContent=text('through');$('legendText').textContent=text('legend');$('historyFoot').textContent=text('historyFoot');
+ $('productsTitle').textContent=text('productsTitle');$('productsSub').textContent=text('productsSub');$('search').placeholder=text('search');
+ $('productHead').textContent=text('product');$('specHead').textContent=text('spec');$('priceHead').textContent=text('price');$('changeHead').textContent=text('change');$('availabilityHead').textContent=text('availability');$('storeHead').textContent=text('store');
+ $('disclaimerTitle').textContent=text('noteTitle');$('disclaimerText').textContent=text('noteText');$('sourceLine').innerHTML=text('source');$('checkedLabel').textContent=text('checked');$('language').textContent=ar?'English':'العربية';
+ var sort=$('sort');sort.options[0].text=text('sortRank');sort.options[1].text=text('sortLow');sort.options[2].text=text('sortHigh');sort.options[3].text=text('sortChange');
+ var metric=$('historyMetric');metric.options[0].text=ar?'ذاكرة DDR5 · دولار/GB':'DDR5 memory · $/GB';metric.options[1].text=ar?'ذاكرة DDR4 · دولار/GB':'DDR4 memory · $/GB';metric.options[2].text=ar?'أقراص NVMe · دولار/TB':'NVMe SSD · $/TB';metric.options[3].text=ar?'الأقراص الصلبة · دولار/TB':'Hard drives · $/TB';
+ renderOverview();renderTable();renderHistory();
+}
+async function json(path){var r=await fetch(path+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(path+' '+r.status);return r.json();}
+async function loadData(){
+ $('statusText').textContent=text('checking');var success=0;
+ for(var i=0;i<cats.length;i++){var c=cats[i];try{data[c]=await json('data/'+c.toLowerCase()+'.json');if(!Array.isArray(data[c].products))throw new Error('Bad products');success++;}catch(e){data[c]=null;}}
+ try{var s=await json('data/status.json');$('checkedAt').textContent=s.checked_at?new Date(s.checked_at).toLocaleString(lang==='ar'?'ar-KW':'en-US'):'—';}catch(e){$('checkedAt').textContent='—';}
+ $('statusText').textContent=success===3?text('ready'):success?text('partial'):text('error');
+ renderOverview();renderTable();
 }
 async function loadHistory(){
- const t=I18N[lang];$('historySourceState').textContent=t.historyLoading;
- try{
-  const r=await fetch(HISTORY_URL+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
-  const csv=await r.text(),lines=csv.trim().split(/\r?\n/);historyRows=lines.slice(1).map(line=>{
-   const a=line.split(',');return {index:a[0],name:a[1],unit:a[2],day:a[3],value:a[4]===''?null:Number(a[4]),level:a[5]===''?null:Number(a[5]),measured:Number(a[6])};
-  }).filter(x=>x.day&&['ddr4','ddr5','nvme','hdd'].includes(x.index));
-  $('historySourceState').textContent=t.historyReady;drawHistory();
- }catch(e){$('historySourceState').textContent=t.historyFail;$('historyChart').innerHTML=`<div class="empty">${t.historyFail}. ${esc(e.message)}</div>`;}
+ try{var r=await fetch('https://raw.githubusercontent.com/pricify-ai/pc-hardware-prices/main/indices/pricify-indices.csv?'+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+ var csv=await r.text(),lines=csv.trim().split(/\r?\n/);historyRows=lines.slice(1).map(function(line){var a=line.split(',');return {index:a[0],day:a[3],level:a[5]===''?null:Number(a[5])};}).filter(function(x){return x.day&&['ddr4','ddr5','nvme','hdd'].indexOf(x.index)>=0;});
+ renderHistory();
+ }catch(e){$('historyChart').innerHTML='<div class="empty">'+text('historyError')+'</div>';}
 }
-function drawHistory(){
- if(!historyRows.length)return;
- const metric=$('historyMetric').value,years=Number($('historyRange').value),rows=historyRows.filter(x=>x.index===metric&&x.level!==null).sort((a,b)=>a.day.localeCompare(b.day));
- if(!rows.length){$('historyChart').innerHTML=`<div class="empty">${I18N[lang].historyEmpty}</div>`;return;}
- const lastDate=new Date(rows[rows.length-1].day+'T00:00:00Z'),cutoff=new Date(lastDate);cutoff.setUTCFullYear(cutoff.getUTCFullYear()-years);
- const shown=rows.filter(x=>new Date(x.day+'T00:00:00Z')>=cutoff);
- if(!shown.length){$('historyChart').innerHTML=`<div class="empty">${I18N[lang].historyEmpty}</div>`;return;}
- const first=shown[0],last=shown[shown.length-1],delta=(last.level/first.level-1)*100;
- const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+(metric==='ddr4'||metric==='ddr5'?' / GB':' / TB');
- $('historyLatest').textContent=fmt(last.level);$('historyChange').textContent=(delta>=0?'+':'')+delta.toFixed(2)+'%';$('historyChange').style.color=delta>0?'#ffbd78':delta<0?'#78d6a2':'#edf3ff';
- $('historyDate').textContent=last.day;$('historySourceState').textContent=I18N[lang].historyReady;
- const W=900,H=260,L=62,R=18,T=16,B=38,vals=shown.map(x=>x.level),min=Math.min(...vals),max=Math.max(...vals),pad=(max-min)*.14||Math.max(max*.02,.01),lo=min-pad,hi=max+pad;
- const x=i=>L+(shown.length===1?0:i/(shown.length-1))*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
- const points=shown.map((d,i)=>`${x(i).toFixed(1)},${y(d.level).toFixed(1)}`).join(' ');
- const grid=[0,.25,.5,.75,1].map(k=>{const v=lo+(hi-lo)*k,yy=y(v);return `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#26334e" stroke-width="1"/><text x="${L-9}" y="${yy+4}" text-anchor="end" fill="#9aa8c2" font-size="11">${v.toFixed(2)}</text>`;}).join('');
- const firstLabel=shown[0].day,lastLabel=shown[shown.length-1].day,midLabel=shown[Math.floor(shown.length/2)].day;
- const labels=[{d:firstLabel,xx:L,anchor:'start'},{d:midLabel,xx:(L+W-R)/2,anchor:'middle'},{d:lastLabel,xx:W-R,anchor:'end'}].map(o=>`<text x="${o.xx}" y="${H-9}" text-anchor="${o.anchor}" fill="#9aa8c2" font-size="11">${o.d}</text>`).join('');
- const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(metric)} historical price trend">${grid}<polyline points="${points}" fill="none" stroke="#77a9ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${shown.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d.level)}" r="2.2" fill="#b9d2ff"><title>${d.day}: ${fmt(d.level)}</title></circle>`).join('')}${labels}</svg>`;
- $('historyChart').innerHTML=svg;
- $('historyNote').textContent=I18N[lang].historyNote+` ${lang==='ar'?'عدد الأيام المنشورة':'Published days'}: ${shown.length}.`;
+async function loadRates(){
+ try{var r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});if(!r.ok)throw new Error('rate fetch failed');var j=await r.json();if(j.result!=='success')throw new Error('rate data unavailable');['KWD','EUR','GBP','JPY'].forEach(function(c){if(j.rates[c])rates[c]=j.rates[c];});rateLive=true;}
+ catch(e){rates={USD:1};}
+ renderTable();
 }
-language();load();loadHistory();
+document.querySelectorAll('.tabs .tab').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tabs .tab').forEach(function(x){x.classList.remove('active');});b.classList.add('active');active=b.getAttribute('data-cat');renderTable();});});
+document.querySelectorAll('#range button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#range button').forEach(function(x){x.classList.remove('active');});b.classList.add('active');days=Number(b.getAttribute('data-days'));renderHistory();});});
+$('search').addEventListener('input',renderTable);$('sort').addEventListener('change',renderTable);$('currency').addEventListener('change',renderTable);$('historyMetric').addEventListener('change',renderHistory);
+$('language').addEventListener('click',function(){lang=lang==='en'?'ar':'en';applyLanguage();});
+applyLanguage();loadData();loadHistory();loadRates();
 </script>
 </body>
 </html>
